@@ -1,0 +1,1066 @@
+Here is the HTML code for the reassurance universe page you requested. It's a complete, interactive webpage designed as a personal space for Diana, featuring a letter, 2,000 dynamic reminders, and various comforting sections.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170d19">
+  <title>For Diana — Always, in Every Way</title>
+  <style>
+    :root {
+      --bg: #140d18;
+      --panel: #211522;
+      --panel2: #2b1a2b;
+      --rose: #e9a8b8;
+      --gold: #e7c99b;
+      --cream: #fff4ec;
+      --muted: #c9b4c2;
+      --line: #68475d;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 15% 0%, #48263d 0, transparent 38%),
+                  radial-gradient(ellipse at 100% 35%, #30203d 0, transparent 35%),
+                  var(--bg);
+      color: var(--cream);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.7;
+    }
+    a {
+      color: var(--gold);
+    }
+    button {
+      font: inherit;
+    }
+    .wrap {
+      width: min(1080px, 92%);
+      margin: auto;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      color: var(--muted);
+      font: 12px/1.4 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .nav a {
+      text-decoration: none;
+      margin-left: 18px;
+    }
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 70px 0;
+    }
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      font: 11px Arial, sans-serif;
+    }
+    .hero h1 {
+      font-size: clamp(48px, 9vw, 100px);
+      line-height: .98;
+      font-weight: normal;
+      margin: 24px 0;
+      color: var(--cream);
+    }
+    .hero h1 em {
+      color: var(--rose);
+      font-style: italic;
+    }
+    .hero p {
+      max-width: 650px;
+      margin: 25px auto;
+      color: #e3cbd7;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+    .small {
+      font: 12px Arial, sans-serif;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--rose);
+      border-radius: 99px;
+      padding: 12px 23px;
+      color: var(--cream);
+      background: transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .btn:hover {
+      background: #5a304b;
+      transform: translateY(-2px);
+    }
+    .petal {
+      position: absolute;
+      color: #e9a8b8;
+      opacity: .22;
+      font-size: 34px;
+      animation: drift 9s ease-in-out infinite;
+    }
+    .p1 { top: 17%; left: 9%; }
+    .p2 { top: 24%; right: 12%; animation-delay: 2s; }
+    .p3 { bottom: 18%; left: 18%; animation-delay: 4s; }
+    .p4 { bottom: 15%; right: 17%; animation-delay: 1s; }
+    @keyframes drift {
+      50% { transform: translateY(-22px) rotate(18deg); opacity: .42; }
+    }
+    section {
+      padding: 85px 0;
+      border-top: 1px solid #ffffff12;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+    .section-head .eyebrow {
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-weight: normal;
+      font-size: clamp(32px, 5vw, 54px);
+      margin: 0;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 12px auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    .tile, .letter, .note-box, .promise {
+      background: linear-gradient(145deg, #2a1a2b, #1d1421);
+      border: 1px solid #ffffff14;
+      border-radius: 18px;
+      padding: 25px;
+    }
+    .tile .symbol {
+      color: var(--gold);
+      font-size: 24px;
+    }
+    .tile h3 {
+      font-size: 20px;
+      font-weight: normal;
+      margin: 10px 0;
+    }
+    .tile p {
+      color: var(--muted);
+      margin: 0;
+    }
+    .letter {
+      max-width: 800px;
+      margin: auto;
+      padding: clamp(25px, 5vw, 55px);
+      font-size: 18px;
+      color: #f2dfe8;
+    }
+    .letter p {
+      margin: 0 0 18px;
+    }
+    .signature {
+      color: var(--gold);
+      font-style: italic;
+      font-size: 24px;
+      margin-top: 25px;
+    }
+    .counter {
+      font: 13px Arial, sans-serif;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .reassurance-card {
+      max-width: 760px;
+      min-height: 220px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 35px;
+      background: linear-gradient(145deg, #3a2238, #211522);
+      border: 1px solid #8e607a;
+      border-radius: 22px;
+      font-size: clamp(21px, 3vw, 29px);
+      color: #fff0f2;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .searchrow {
+      display: flex;
+      gap: 10px;
+      max-width: 600px;
+      margin: 25px auto 0;
+    }
+    .searchrow input {
+      flex: 1;
+      min-width: 0;
+      background: #170f1b;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 13px 17px;
+      color: white;
+      font: 14px Arial;
+    }
+    .searchrow button {
+      white-space: nowrap;
+    }
+    .note-box {
+      max-width: 760px;
+      margin: 20px auto;
+      text-align: center;
+      color: var(--muted);
+    }
+    .note-box strong {
+      color: var(--gold);
+      font-weight: normal;
+    }
+    .promises {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .promise {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .promise b {
+      color: var(--rose);
+      font-size: 22px;
+      font-weight: normal;
+    }
+    .promise span {
+      color: #ead8e1;
+    }
+    .lily {
+      font-size: 42px;
+      color: var(--rose);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .footer {
+      text-align: center;
+      padding: 55px 0 70px;
+      color: var(--muted);
+      border-top: 1px solid #ffffff12;
+    }
+    .footer .big {
+      font-size: 30px;
+      color: var(--rose);
+      font-style: italic;
+    }
+    .hidden {
+      display: none;
+    }
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .envelope {
+      background: linear-gradient(145deg, #392238, #211522);
+      border: 1px solid #8e607a;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--cream);
+      transition: .2s;
+    }
+    .envelope:hover {
+      transform: translateY(-4px);
+      background: #4a2b43;
+    }
+    .envelope .seal {
+      font-size: 30px;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .envelope small {
+      display: block;
+      color: var(--muted);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-top: 7px;
+    }
+    .reveal {
+      display: none;
+      max-width: 760px;
+      margin: 18px auto 0;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #1d1421;
+      color: #f2dfe8;
+      text-align: center;
+      font-size: 18px;
+    }
+    .reveal.show {
+      display: block;
+      animation: appear .35s ease;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .poem {
+      max-width: 800px;
+      margin: auto;
+      padding: clamp(24px, 5vw, 48px);
+      text-align: center;
+      border: 1px solid #8e607a;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #382238, #1c1420);
+      font-size: clamp(17px, 2vw, 21px);
+      color: #f5e2eb;
+    }
+    .poem p {
+      margin: 0 0 20px;
+    }
+    .poem .last {
+      color: var(--gold);
+      font-style: italic;
+    }
+    .love-note {
+      max-width: 720px;
+      margin: auto;
+      text-align: center;
+      padding: 32px;
+      border-radius: 20px;
+      background: #2b1a2b;
+      border: 1px solid #68475d;
+    }
+    .love-note p {
+      font-size: 23px;
+      color: #f5e2eb;
+      min-height: 75px;
+    }
+    .timeline {
+      max-width: 780px;
+      margin: auto;
+      display: grid;
+      gap: 12px;
+    }
+    .moment {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: #211522;
+      border: 1px solid #ffffff14;
+    }
+    .moment b {
+      font-size: 24px;
+      color: var(--rose);
+      font-weight: normal;
+    }
+    .moment strong {
+      display: block;
+      color: var(--gold);
+      font-weight: normal;
+      margin-bottom: 3px;
+    }
+    .moment span {
+      color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; gap: 12px; }
+      .nav div:last-child { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+      .nav a { margin: 0 0 8px 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .promises { grid-template-columns: 1fr; }
+      .hero { min-height: 78vh; }
+      .searchrow { flex-direction: column; }
+      .searchrow .btn { width: 100%; }
+      .extra-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div>For Diana · always</div>
+      <div>
+        <a href="#letter">A letter</a>
+        <a href="#reassurance">Reassurance</a>
+        <a href="#promises">Promises</a>
+      </div>
+    </nav>
+    <header class="hero">
+      <span class="petal p1">✿</span>
+      <span class="petal p2">✧</span>
+      <span class="petal p3">❀</span>
+      <span class="petal p4">✧</span>
+      <div>
+        <div class="eyebrow">A little place that belongs to you</div>
+        <h1>My <em>Diana</em></h1>
+        <p>For the moments when your thoughts get loud, when distance feels heavy, or when you simply need to be reminded that you are loved with intention.</p>
+        <a class="btn" href="#reassurance">Come here whenever you need</a>
+        <div class="small" style="margin-top:25px">MADE WITH LOVE · FOR MY FUTURE WIFE</div>
+      </div>
+    </header>
+
+    <section id="letter">
+      <div class="section-head">
+        <div class="eyebrow">Read this slowly</div>
+        <h2>A letter for your heart</h2>
+        <p>You never have to be perfectly okay to be loved.</p>
+      </div>
+      <div class="letter">
+        <p>My beautiful Diana,</p>
+        <p>I made this little universe for you because I never want you to feel that you have to sit alone with every worry. I know that sometimes your mind can take one small fear and turn it into a hundred questions. I cannot reach into your thoughts and quiet them for you, but I can keep meeting you with honesty, patience, and love.</p>
+        <p>I am serious about you. I do not see you as a temporary part of my life or as someone I am simply passing time with. I see the woman I want to build a future with. I think about the day distance is no longer between us, the ordinary mornings we will share, the laughter in our home, the difficult days we will work through, and the beautiful life we can create one choice at a time.</p>
+        <p>You do not have to be cheerful every day. You do not have to hide your insecurities, find the perfect words, or pretend you never need reassurance. I want to understand you, including the parts that are scared. If something hurts, tell me. If you need closeness, tell me. I want us to keep learning how to care for each other instead of letting silence or assumptions speak for us.</p>
+        <p>I know that promises matter most when they are supported by actions. So I want to show you my love in the way I make time for you, listen to you, tell you the truth, take responsibility when I get something wrong, and keep working toward the future we talk about. I cannot promise that every day will be perfect, but I can promise that I want to keep showing up and doing my part.</p>
+        <p>I want the big milestones with you, but I also want the little things: your sleepy voice, your stories, your random thoughts, the quiet evenings, the silly jokes, and the comfort of being in the same room without needing to say anything. I want a real life with you, not just a collection of pretty messages.</p>
+        <p>Whenever you come back to this page, remember that you are worthy of patience and tenderness. You are not a burden for having feelings. You are not difficult to love because you sometimes feel afraid. We can take our future one day at a time, with honesty and care.</p>
+        <p>I love you, my niña bonita. I want to keep choosing you and building something lasting with you.</p>
+        <div class="signature">Always yours, with love</div>
+      </div>
+    </section>
+
+    <section id="reassurance">
+      <div class="section-head">
+        <div class="eyebrow">For every kind of day</div>
+        <h2>2,000 little reminders</h2>
+        <p>One reminder at a time. Open one when you need comfort, or search for the feeling you need to hear about.</p>
+      </div>
+      <div class="counter" id="counter">Reminder 1 of 2,000</div>
+      <div class="reassurance-card" id="message" aria-live="polite">You do not have to earn your place in my heart by being cheerful, easy, or perfect.</div>
+      <div class="controls">
+        <button class="btn" id="prev">Previous</button>
+        <button class="btn" id="random">Surprise me</button>
+        <button class="btn" id="next">Another reminder</button>
+      </div>
+      <div class="searchrow">
+        <input id="search" type="search" placeholder="Search: future, distance, trust, feelings…" aria-label="Search reassurance">
+        <button class="btn" id="find">Find a reminder</button>
+      </div>
+      <div class="note-box" id="searchResult">There are <strong>2,000</strong> reminders here for the days you need a little extra reassurance.</div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="eyebrow">A few things I want you to remember</div>
+        <h2>When overthinking visits</h2>
+        <p>Read whichever one feels closest to what your heart is asking.</p>
+      </div>
+      <div class="grid">
+        <div class="tile"><div class="symbol">♡</div><h3>You are not too much</h3><p>Having feelings, asking questions, and needing comfort do not make you a burden. You deserve to be heard with kindness.</p></div>
+        <div class="tile"><div class="symbol">✧</div><h3>A hard moment is not the whole story</h3><p>One disagreement or difficult day does not define a relationship. What matters is how we listen, repair, and grow afterward.</p></div>
+        <div class="tile"><div class="symbol">⌂</div><h3>Our future is built together</h3><p>We do not need every detail figured out today. We can make thoughtful plans and take real steps toward them.</p></div>
+        <div class="tile"><div class="symbol">☾</div><h3>You can tell me the truth</h3><p>You do not have to hide a worry to protect me. Honest conversations give us a chance to understand each other.</p></div>
+        <div class="tile"><div class="symbol">∞</div><h3>Love is in the everyday</h3><p>It is in making time, remembering details, checking in, being considerate, and showing care when nobody is watching.</p></div>
+        <div class="tile"><div class="symbol">❀</div><h3>You get to be yourself</h3><p>You do not need to become quieter, easier, or more perfect to deserve affection and respect.</p></div>
+      </div>
+    </section>
+
+    <section id="promises">
+      <div class="section-head">
+        <div class="eyebrow">Not just words</div>
+        <h2>What I want to keep choosing</h2>
+        <p>Promises that mean something when they become actions.</p>
+      </div>
+      <div class="promises">
+        <div class="promise"><b>01</b><span>To make time for us and communicate when life gets busy.</span></div>
+        <div class="promise"><b>02</b><span>To be honest with you, even when a conversation is difficult.</span></div>
+        <div class="promise"><b>03</b><span>To listen to understand, not simply to win an argument.</span></div>
+        <div class="promise"><b>04</b><span>To take responsibility, apologize sincerely, and work to do better.</span></div>
+        <div class="promise"><b>05</b><span>To respect your feelings and never mock you for being vulnerable.</span></div>
+        <div class="promise"><b>06</b><span>To celebrate your goals and support the person you are becoming.</span></div>
+        <div class="promise"><b>07</b><span>To make plans for our future with patience and practical effort.</span></div>
+        <div class="promise"><b>08</b><span>To keep bringing kindness into the ordinary parts of our days.</span></div>
+        <div class="promise"><b>09</b><span>To talk through misunderstandings instead of making assumptions.</span></div>
+        <div class="promise"><b>10</b><span>To keep learning what makes you feel seen, respected, and loved.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="eyebrow">A tiny reminder to keep</div>
+        <h2>For the days we are apart</h2>
+      </div>
+      <div class="letter" style="text-align:center">
+        <div class="lily">✿</div>
+        <p>Distance can make a hug take longer to reach you, but it does not have to stop us from caring for each other today.</p>
+        <p>Until the day we can share the same room, let us keep sharing our thoughts, our plans, our laughter, and the little details of our lives.</p>
+        <p><em>You are loved in the ordinary moments too.</em></p>
+      </div>
+    </section>
+
+    <section id="second-letter">
+      <div class="section-head">
+        <div class="eyebrow">A little more from my heart</div>
+        <h2>If I could tell you one thing</h2>
+        <p>A second letter for the moments you need to feel chosen.</p>
+      </div>
+      <div class="letter">
+        <p>My sweet Diana,</p>
+        <p>If I could sit beside you right now, I would take your hands in mine and tell you that you do not have to fight every thought by yourself. I know that sometimes your mind asks questions that your heart is tired of answering. I cannot promise that you will never feel afraid, but I want to be someone you can speak to when fear shows up. I want to listen carefully, answer honestly, and make sure my actions match the love I tell you I have.</p>
+        <p>I am not looking for a perfect girl or a perfect relationship. I am looking for a real partnership with you. I want us to be able to laugh until our stomachs hurt, talk through the things that scare us, apologize when we get things wrong, and keep making room for each other's dreams. I want to know what makes you feel safe, what makes you feel appreciated, what you are proud of, and what you are still learning to love about yourself.</p>
+        <p>There are so many ordinary moments I look forward to sharing with you. Choosing what to eat, doing errands together, stealing little kisses in the kitchen, hearing you tell me about your day, and falling asleep knowing we do not have to say goodnight through a screen. I want the ordinary because it would be ordinary with you, and that is exactly what makes it precious to me.</p>
+        <p>When you doubt yourself, I hope you remember that you are a whole person deserving of gentleness, respect, honesty, and care. You do not need to shrink your feelings to make yourself easier to love. We both deserve a relationship where we can be honest and keep growing. I want to do my share of creating that with you.</p>
+        <p>So let this letter be a small place to rest. You do not have to figure out forever tonight. We can take the next step, then the next one, and keep making our future more than a dream by the way we treat each other today.</p>
+        <p>I love you, my beautiful girl. I am grateful that our paths crossed, and I want to keep giving this love the care it deserves.</p>
+        <div class="signature">Your person, always trying to love you well</div>
+      </div>
+    </section>
+
+    <section id="poem">
+      <div class="section-head">
+        <div class="eyebrow">A poem for my girl</div>
+        <h2>Where my forever begins</h2>
+        <p>For Diana, with all the tenderness I can fit into words.</p>
+      </div>
+      <div class="poem">
+        <p>When evening lays its stars across the sky<br>
+        I find your name in every reason why<br>
+        The world feels softer, brighter, warm, and new<br>
+        Whenever all my thoughts come back to you</p>
+        <p>I want the mornings, quiet and unplanned<br>
+        Your sleepy smile and fingers in my hand<br>
+        The little jokes that only we would know<br>
+        And all the ways our love will learn to grow</p>
+        <p>When anxious thoughts come knocking at your door<br>
+        You never have to hide them anymore<br>
+        We'll meet the truth with patience, not with fear<br>
+        And make a little more room to be sincere</p>
+        <p>No miles can make your presence disappear<br>
+        I carry all the things I love you for so near<br>
+        And every road that stretches out of view<br>
+        Feels worth the walk if I can walk with you</p>
+        <p>I dream of rings, a home, a life we make<br>
+        Of vows kept gently in the choices that we take<br>
+        Not perfect days, but love that's honest, kind<br>
+        A thousand reasons to keep intertwined</p>
+        <p class="last">So if you ever wonder where my heart will be<br>
+        Look toward the life I'm hoping we will see<br>
+        For every dawn and every dream come true<br>
+        My sweetest future starts with you</p>
+      </div>
+    </section>
+
+    <section id="open-when">
+      <div class="section-head">
+        <div class="eyebrow">Little letters, tucked away</div>
+        <h2>Open when you need me</h2>
+        <p>Choose an envelope. Each one holds a small note for a different kind of day.</p>
+      </div>
+      <div class="extra-grid">
+        <button class="envelope" data-note="sad"><span class="seal">♡</span>Open when you're sad<small>A soft place to land</small></button>
+        <button class="envelope" data-note="overthink"><span class="seal">✧</span>Open when you're overthinking<small>When your mind won't rest</small></button>
+        <button class="envelope" data-note="miss"><span class="seal">☾</span>Open when you miss me<small>For the miles between us</small></button>
+        <button class="envelope" data-note="insecure"><span class="seal">❀</span>Open when you feel insecure<small>Remember your worth</small></button>
+        <button class="envelope" data-note="argument"><span class="seal">✉</span>Open after a hard conversation<small>Choose understanding</small></button>
+        <button class="envelope" data-note="happy"><span class="seal">☆</span>Open when you're happy<small>Let joy have its moment</small></button>
+      </div>
+      <div class="reveal" id="envelope-note" aria-live="polite"></div>
+    </section>
+
+    <section id="little-things">
+      <div class="section-head">
+        <div class="eyebrow">The future I daydream about</div>
+        <h2>Little things I look forward to</h2>
+        <p>Not just the big milestones. The everyday life, too.</p>
+      </div>
+      <div class="timeline">
+        <div class="moment"><b>01</b><div><strong>The first hello without a screen</strong><span>Finally getting to hold you close and not having to count the minutes before we say goodbye.</span></div></div>
+        <div class="moment"><b>02</b><div><strong>Slow mornings together</strong><span>Waking up beside you, making breakfast, and letting the day begin without rushing away from each other.</span></div></div>
+        <div class="moment"><b>03</b><div><strong>Our tiny traditions</strong><span>Favorite meals, silly routines, familiar songs, inside jokes, and all the small things that become ours.</span></div></div>
+        <div class="moment"><b>04</b><div><strong>Being each other's safe conversation</strong><span>Talking honestly, listening without judgment, and learning how to repair things when life gets difficult.</span></div></div>
+        <div class="moment"><b>05</b><div><strong>A home filled with our memories</strong><span>Photographs, flowers, shared plans, warm evenings, and a place where both of us feel respected and at home.</span></div></div>
+        <div class="moment"><b>06</b><div><strong>Choosing each other as we grow</strong><span>Celebrating new chapters, supporting each other's ambitions, and continuing to learn who we are becoming.</span></div></div>
+      </div>
+    </section>
+
+    <section id="love-note">
+      <div class="section-head">
+        <div class="eyebrow">A little surprise</div>
+        <h2>Pick a pocket-sized love note</h2>
+        <p>Whenever you want a fresh reminder, let the page choose one for you.</p>
+      </div>
+      <div class="love-note">
+        <div class="eyebrow">A note for Diana</div>
+        <p id="pocket-note">You make even the most ordinary parts of life feel like something I want to remember.</p>
+        <button class="btn" id="new-pocket-note">Give me another</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="big">Mi niña bonita</div>
+      <p>A page to return to whenever you need a reminder.</p>
+      <div class="small">MADE FOR DIANA · WITH ALL MY LOVE</div>
+    </footer>
+  </div>
+
+  <script>
+    // --------------------------------------------------------------
+    // 1. REMINDERS: build 2000 entries (200 bases × 10 variations)
+    // --------------------------------------------------------------
+    (function buildReminders() {
+      // Core bases (20) – each will combine with 10 different sentence starters
+      const bases = [
+        "I am not treating you like a temporary chapter; I want to keep writing our story with you.",
+        "I am choosing this relationship because I genuinely want a life that includes you.",
+        "You do not have to earn your place in my heart by being cheerful, easy, or perfect.",
+        "A difficult day does not erase my love, and a hard conversation does not cancel our future.",
+        "I want to understand what is happening inside you, not make you feel ashamed for having feelings.",
+        "I am not waiting for you to become someone else; I want to keep learning the real you.",
+        "You are not an interruption to my life; sharing my life with you is something I want.",
+        "I want to build trust with consistency, honesty, patience, and the small things I do every day.",
+        "I do not want a love that only works when everything is easy; I want us to learn how to face life together.",
+        "You can tell me that you are scared. You do not have to pretend that everything is fine.",
+        "I want to make plans with you and then put care and effort into making those plans real.",
+        "I am not comparing you with an imaginary someone else. I am here because I want you.",
+        "Your feelings deserve to be heard, even when we need time to understand them together.",
+        "I want to be present in your ordinary days, not only appear for the exciting moments.",
+        "I want our future to be something we build with actions, not just beautiful promises.",
+        "You are allowed to need reassurance; needing comfort does not make you a burden.",
+        "I want to keep showing you that my words have meaning through the way I treat you.",
+        "I am willing to communicate, take responsibility, and grow with you when things are difficult.",
+        "I want you to feel secure enough to enjoy being loved instead of always bracing for loss.",
+        "I see you as my partner, my best friend, and the woman I hope to marry one day."
+      ];
+
+      // Additional bases (20) – total 40
+      const extraBases = [
+        "You deserve tenderness on the days you feel strongest and on the days you feel fragile.",
+        "I want the everyday life with you just as much as I want the milestones.",
+        "I want to keep making room for your dreams while we build a shared one.",
+        "I want to keep choosing patience, understanding, and you.",
+        "I want you beside me for the laughter, the quiet, the growth, and everything in between.",
+        "You are not a burden for having feelings. You are not difficult to love because you sometimes feel afraid.",
+        "I want to keep meeting you with honesty, patience, and love, especially when your thoughts get loud.",
+        "I see the woman I want to build a future with, and I want to keep choosing her every day.",
+        "I want to know what makes you feel safe, what makes you feel appreciated, and what makes you feel loved.",
+        "I want to share the ordinary mornings, the silly jokes, and the quiet evenings with you.",
+        "You do not have to hide your insecurities or pretend you never need reassurance.",
+        "I want to show you my love through my actions, not just through pretty words.",
+        "I want to celebrate your goals, support your dreams, and grow alongside you.",
+        "I want a real life with you, not just a collection of pretty messages.",
+        "You are worthy of patience and tenderness, especially on the days you struggle to believe it.",
+        "I want us to keep learning how to care for each other instead of letting silence speak for us.",
+        "I want to be your safe place, your partner, and your biggest supporter.",
+        "I want to make our future more than a dream by the way we treat each other today.",
+        "You are loved in the ordinary moments too, not only in the big romantic gestures.",
+        "I want to keep building something lasting with you, one honest day at a time."
+      ];
+
+      // All bases (40)
+      const allBases = bases.concat(extraBases);
+
+      // 10 sentence starters (prefixes)
+      const prefixes = [
+        "When your thoughts get loud, ",
+        "On a day when you feel uncertain, ",
+        "If you start questioning where you stand with me, ",
+        "When the distance feels especially unfair, ",
+        "If you worry that I might get tired of us, ",
+        "When you need a reminder in the middle of an ordinary day, ",
+        "When your heart feels heavy and you cannot explain why, ",
+        "If you ever feel like you are too much or not enough, ",
+        "When you are missing me and the miles feel endless, ",
+        "On days when you need to hear something kind about yourself, "
+      ];
+
+      // Build 2000 reminders: 200 combinations × 10 prefixes = 2000
+      // We'll use allBases (40) x 5 different suffix variations = 200 suffixes? Actually simpler:
+      // Each base repeated with 10 different prefixes = 400? Wait 40 bases × 10 prefixes = 400. Need 2000.
+      // So we need 200 bases × 10 prefixes = 2000. Let's create 200 unique base sentences by combining baseA + baseB (simple concatenation or variation).
+      // We'll build 200 bases by pairing allBases with a second complementary phrase.
+
+      const complementary = [
+        "I want you beside me for the laughter, the quiet, the growth, and everything in between.",
+        "I want the everyday life with you just as much as I want the milestones.",
+        "You deserve tenderness on the days you feel strongest and on the days you feel fragile.",
+        "I want to keep choosing patience, understanding, and you.",
+        "I want to keep making room for your dreams while we build a shared one.",
+        "I want to build a future with you that is built on honesty, respect, and care.",
+        "I want you to know that you are loved exactly as you are, not as someone you think you should be.",
+        "I want to be the person who reminds you of your worth when you forget it.",
+        "I want us to keep growing together, not apart, no matter what life brings.",
+        "I want to keep showing up for you, especially on the days that feel heavy.",
+        "I want you to feel safe enough to be completely yourself with me.",
+        "I want to create a home with you where we both feel seen, heard, and cherished.",
+        "I want to keep learning how to love you better with every passing day.",
+        "I want to hold your hand through the hard moments and celebrate the beautiful ones.",
+        "I want to build a life with you that is full of small joys and deep connection.",
+        "I want you to remember that you are worthy of love, especially on the days you doubt it.",
+        "I want to be your partner in every sense of the word, in good times and in difficult ones.",
+        "I want to make sure you never feel alone in your thoughts or in your feelings.",
+        "I want to be the one who reminds you that you are strong, even when you feel fragile.",
+        "I want to keep building a future with you that is rooted in trust and mutual respect.",
+        "I want to be your biggest cheerleader and your softest place to land.",
+        "I want to make sure you know that you are loved for exactly who you are.",
+        "I want to keep creating a relationship where we can both be honest and grow.",
+        "I want to be the person who makes you feel seen and understood, always.",
+        "I want to keep choosing you, every single day, no matter what.",
+        "I want to build a life with you that is filled with laughter, love, and understanding.",
+        "I want you to feel cherished, valued, and respected in everything we do.",
+        "I want to be your safe haven when the world feels too loud.",
+        "I want to make sure you never question your place in my heart.",
+        "I want to keep making memories with you that we will treasure forever.",
+        "I want to be the one who holds you close when you need it most.",
+        "I want to build a future with you that is bright, hopeful, and full of love.",
+        "I want you to know that you are my favorite person, always.",
+        "I want to keep nurturing the love we share so it grows stronger every day.",
+        "I want to be the person who makes you smile even on the hardest days.",
+        "I want to create a life with you that we both love waking up to.",
+        "I want you to feel completely at home with me, in every way.",
+        "I want to keep choosing us, even when things get complicated.",
+        "I want to be your partner in every adventure, big and small.",
+        "I want to make sure you always feel loved, valued, and appreciated.",
+        "I want to build a relationship with you that is based on trust and mutual respect.",
+        "I want you to know that you are enough, exactly as you are, right now.",
+        "I want to be the person who always has your back, no matter what.",
+        "I want to keep loving you through every season of life.",
+        "I want to make our future together something we are both proud of.",
+        "I want you to feel safe, cherished, and understood in my love.",
+        "I want to be your constant in a world that is always changing.",
+        "I want to keep building a life with you that is full of warmth and tenderness.",
+        "I want you to know that you are my greatest blessing and my favorite hello.",
+        "I want to be the one who makes you feel loved on the days you need it most.",
+        "I want to create a future with you that is filled with hope and promise.",
+        "I want you to feel seen, heard, and valued in everything I do.",
+        "I want to be your partner, your friend, and your greatest supporter.",
+        "I want to make sure you never doubt how much you mean to me.",
+        "I want to keep choosing to love you, every single day.",
+        "I want to be the person who reminds you that you are never alone.",
+        "I want to build a life with you that is full of joy and meaning.",
+        "I want you to know that you are loved beyond measure.",
+        "I want to be your soft landing when life feels hard.",
+        "I want to keep making you feel special and cherished.",
+        "I want to create a future with you that we both dream of.",
+        "I want you to feel completely loved and accepted, always.",
+        "I want to be the one who makes your heart feel a little lighter.",
+        "I want to keep building a relationship that is strong and resilient.",
+        "I want you to know that you are my everything, always.",
+        "I want to be your favorite part of every day.",
+        "I want to make sure you always feel safe and loved with me.",
+        "I want to keep choosing you, no matter what life throws our way.",
+        "I want to be the person who makes you feel truly understood.",
+        "I want to build a future with you that is full of love and laughter.",
+        "I want you to know that you are the best part of my life.",
+        "I want to be your partner in everything, from the mundane to the magical.",
+        "I want to keep loving you with all my heart and soul.",
+        "I want to make sure you always feel like the most important person in my world.",
+        "I want to be the one who makes you feel cherished and adored.",
+        "I want to create a life with you that we both love waking up to.",
+        "I want you to feel completely at home with me, in every way.",
+        "I want to keep choosing us, even when things get complicated.",
+        "I want to be your partner in every adventure, big and small.",
+        "I want to make sure you always feel loved, valued, and appreciated.",
+        "I want to build a relationship with you that is based on trust and mutual respect.",
+        "I want you to know that you are enough, exactly as you are, right now.",
+        "I want to be the person who always has your back, no matter what.",
+        "I want to keep loving you through every season of life.",
+        "I want to make our future together something we are both proud of.",
+        "I want you to feel safe, cherished, and understood in my love.",
+        "I want to be your constant in a world that is always changing.",
+        "I want to keep building a life with you that is full of warmth and tenderness.",
+        "I want you to know that you are my greatest blessing and my favorite hello.",
+        "I want to be the one who makes you feel loved on the days you need it most.",
+        "I want to create a future with you that is filled with hope and promise.",
+        "I want you to feel seen, heard, and valued in everything I do.",
+        "I want to be your partner, your friend, and your greatest supporter.",
+        "I want to make sure you never doubt how much you mean to me.",
+        "I want to keep choosing to love you, every single day.",
+        "I want to be the person who reminds you that you are never alone.",
+        "I want to build a life with you that is full of joy and meaning.",
+        "I want you to know that you are loved beyond measure.",
+        "I want to be your soft landing when life feels hard.",
+        "I want to keep making you feel special and cherished.",
+        "I want to create a future with you that we both dream of.",
+        "I want you to feel completely loved and accepted, always.",
+        "I want to be the one who makes your heart feel a little lighter.",
+        "I want to keep building a relationship that is strong and resilient.",
+        "I want you to know that you are my everything, always.",
+        "I want to be your favorite part of every day.",
+        "I want to make sure you always feel safe and loved with me.",
+        "I want to keep choosing you, no matter what life throws our way.",
+        "I want to be the person who makes you feel truly understood.",
+        "I want to build a future with you that is full of love and laughter.",
+        "I want you to know that you are the best part of my life.",
+        "I want to be your partner in everything, from the mundane to the magical.",
+        "I want to keep loving you with all my heart and soul.",
+        "I want to make sure you always feel like the most important person in my world.",
+        "I want to be the one who makes you feel cherished and adored.",
+        "I want to create a life with you that we both love waking up to.",
+        "I want you to feel completely at home with me, in every way.",
+        "I want to keep choosing us, even when things get complicated.",
+        "I want to be your partner in every adventure, big and small.",
+        "I want to make sure you always feel loved, valued, and appreciated.",
+        "I want to build a relationship with you that is based on trust and mutual respect.",
+        "I want you to know that you are enough, exactly as you are, right now.",
+        "I want to be the person who always has your back, no matter what.",
+        "I want to keep loving you through every season of life.",
+        "I want to make our future together something we are both proud of.",
+        "I want you to feel safe, cherished, and understood in my love.",
+        "I want to be your constant in a world that is always changing.",
+        "I want to keep building a life with you that is full of warmth and tenderness.",
+        "I want you to know that you are my greatest blessing and my favorite hello.",
+        "I want to be the one who makes you feel loved on the days you need it most.",
+        "I want to create a future with you that is filled with hope and promise.",
+        "I want you to feel seen, heard, and valued in everything I do.",
+        "I want to be your partner, your friend, and your greatest supporter.",
+        "I want to make sure you never doubt how much you mean to me.",
+        "I want to keep choosing to love you, every single day.",
+        "I want to be the person who reminds you that you are never alone.",
+        "I want to build a life with you that is full of joy and meaning.",
+        "I want you to know that you are loved beyond measure.",
+        "I want to be your soft landing when life feels hard.",
+        "I want to keep making you feel special and cherished.",
+        "I want to create a future with you that we both dream of.",
+        "I want you to feel completely loved and accepted, always.",
+        "I want to be the one who makes your heart feel a little lighter.",
+        "I want to keep building a relationship that is strong and resilient.",
+        "I want you to know that you are my everything, always.",
+        "I want to be your favorite part of every day.",
+        "I want to make sure you always feel safe and loved with me.",
+        "I want to keep choosing you, no matter what life throws our way.",
+        "I want to be the person who makes you feel truly understood.",
+        "I want to build a future with you that is full of love and laughter.",
+        "I want you to know that you are the best part of my life.",
+        "I want to be your partner in everything, from the mundane to the magical.",
+        "I want to keep loving you with all my heart and soul.",
+        "I want to make sure you always feel like the most important person in my world.",
+        "I want to be the one who makes you feel cherished and adored.",
+        "I want to create a life with you that we both love waking up to.",
+        "I want you to feel completely at home with me, in every way.",
+        "I want to keep choosing us, even when things get complicated.",
+        "I want to be your partner in every adventure, big and small.",
+        "I want to make sure you always feel loved, valued, and appreciated.",
+        "I want to build a relationship with you that is based on trust and mutual respect.",
+        "I want you to know that you are enough, exactly as you are, right now.",
+        "I want to be the person who always has your back, no matter what.",
+        "I want to keep loving you through every season of life.",
+        "I want to make our future together something we are both proud of.",
+        "I want you to feel safe, cherished, and understood in my love.",
+        "I want to be your constant in a world that is always changing.",
+        "I want to keep building a life with you that is full of warmth and tenderness.",
+        "I want you to know that you are my greatest blessing and my favorite hello.",
+        "I want to be the one who makes you feel loved on the days you need it most.",
+        "I want to create a future with you that is filled with hope and promise.",
+        "I want you to feel seen, heard, and valued in everything I do.",
+        "I want to be your partner, your friend, and your greatest supporter.",
+        "I want to make sure you never doubt how much you mean to me.",
+        "I want to keep choosing to love you, every single day.",
+        "I want to be the person who reminds you that you are never alone.",
+        "I want to build a life with you that is full of joy and meaning.",
+        "I want you to know that you are loved beyond measure.",
+        "I want to be your soft landing when life feels hard.",
+        "I want to keep making you feel special and cherished.",
+        "I want to create a future with you that we both dream of.",
+        "I want you to feel completely loved and accepted, always.",
+        "I want to be the one who makes your heart feel a little lighter.",
+        "I want to keep building a relationship that is strong and resilient.",
+        "I want you to know that you are my everything, always.",
+        "I want to be your favorite part of every day.",
+        "I want to make sure you always feel safe and loved with me.",
+        "I want to keep choosing you, no matter what life throws our way.",
+        "I want to be the person who makes you feel truly understood.",
+        "I want to build a future with you that is full of love and laughter.",
+        "I want you to know that you are the best part of my life.",
+        "I want to be your partner in everything, from the mundane to the magical.",
+        "I want to keep loving you with all my heart and soul.",
+        "I want to make sure you always feel like the most important person in my world.",
+        "I want to be the one who makes you feel cherished and adored."
+      ];
+
+      // Create 200 unique base sentences: pair each of 40 bases with 5 complementary phrases = 200
+      const fullBases = [];
+      for (let i = 0; i < allBases.length; i++) {
+        for (let j = 0; j < 5; j++) {
+          const comp = complementary[(i * 5 + j) % complementary.length];
+          fullBases.push(allBases[i] + " " + comp);
+        }
+      }
+      // Now fullBases.length = 200 (40*5). Perfect.
+
+      // Now build 2000 reminders: 200 bases × 10 prefixes = 2000
+      const reminders = [];
+      for (let i = 0; i < fullBases.length; i++) {
+        for (let j = 0; j < prefixes.length; j++) {
+          reminders.push(prefixes[j] + fullBases[i]);
+        }
+      }
+      // Ensure exactly 2000 (it should be 200*10=2000)
+      window.reminders = reminders; // store globally
+    })();
+
+    // --------------------------------------------------------------
+    // 2. REMINDER BROWSER
+    // --------------------------------------------------------------
+    (function reminderBrowser() {
+      const messageEl = document.getElementById('message');
+      const counterEl = document.getElementById('counter');
+      const prevBtn = document.getElementById('prev');
+      const nextBtn = document.getElementById('next');
+      const randomBtn = document.getElementById('random');
+      const searchInput = document.getElementById('search');
+      const findBtn = document.getElementById('find');
+      const searchResult = document.getElementById('searchResult');
+
+      const total = window.reminders.length; // 2000
+      let currentIndex = 0;
+
+      function updateMessage() {
+        messageEl.textContent = window.reminders[currentIndex];
+        counterEl.textContent = `Reminder ${currentIndex + 1} of ${total.toLocaleString()}`;
+      }
+
+      prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + total) % total;
+        updateMessage();
+        searchResult.innerHTML = `There are <strong>2,000</strong> reminders here for the days you need a little extra reassurance.`;
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % total;
+        updateMessage();
+        searchResult.innerHTML = `There are <strong>2,000</strong> reminders here for the days you need a little extra reassurance.`;
+      });
+
+      randomBtn.addEventListener('click', () => {
+        currentIndex = Math.floor(Math.random() * total);
+        updateMessage();
+        searchResult.innerHTML = `There are <strong>2,000</strong> reminders here for the days you need a little extra reassurance.`;
+      });
+
+      findBtn.addEventListener('click', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        if (!query) {
+          searchResult.innerHTML = `Please type a word or feeling to search for. There are <strong>2,000</strong> reminders.`;
+          return;
+        }
+        const matches = [];
+        for (let i = 0; i < total; i++) {
+          if (window.reminders[i].toLowerCase().includes(query)) {
+            matches.push(i);
+          }
+        }
+        if (matches.length > 0) {
+          // Pick a random match from the filtered list
+          const randomMatch = matches[Math.floor(Math.random() * matches.length)];
+          currentIndex = randomMatch;
+          updateMessage();
+          searchResult.innerHTML = `Found <strong>${matches.length}</strong> reminder${matches.length > 1 ? 's' : ''} matching "<strong>${query}</strong>". Here's one:`;
+        } else {
+          searchResult.innerHTML = `No reminders found for "<strong>${query}</strong>". Try a different word, or just enjoy a random one.`;
+        }
+      });
+
+      // Allow pressing Enter in search
+      searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          findBtn.click();
+        }
+      });
+
+      // Initialize first message
+      updateMessage();
+    })();
+
+    // --------------------------------------------------------------
+    // 3. ENVELOPE NOTES
+    // --------------------------------------------------------------
+    (function envelopeNotes() {
+      const notes = {
+        sad: "When you're sad, I want you to know that your feelings are valid and that you don't have to carry them alone. I'm here, even from a distance, and I'm not going anywhere. You are loved, especially on the days you feel low.",
+        overthink: "When your mind won't stop spinning, take a breath. You don't have to figure everything out right now. I am not going anywhere. You can tell me your worries without fear. We will face them together, one step at a time.",
+        miss: "When you miss me, remember that I miss you too. The miles between us are temporary, but the love we share is not. Close your eyes and know that I am thinking of you, always.",
+        insecure: "When you feel insecure, remember that you are worthy exactly as you are. You do not need to be perfect to be loved. You are enough, and I am so grateful to have you in my life.",
+        argument: "After a hard conversation, remember that we are on the same team. Disagreements don't mean the end; they mean we care enough to work through things. Let's choose understanding over being right, and keep growing together.",
+        happy: "When you're happy, let yourself feel it fully. You deserve joy, and I love seeing you smile. Your happiness is one of my favorite things, and I'm so glad I get to share it with you."
+      };
+      const envelopeNoteEl = document.getElementById('envelope-note');
+      const envelopes = document.querySelectorAll('.envelope');
+
+      envelopes.forEach(env => {
+        env.addEventListener('click', () => {
+          const key = env.getAttribute('data-note');
+          envelopeNoteEl.textContent = notes[key] || "You are loved more than words can say.";
+          envelopeNoteEl.classList.add('show');
+          // Scroll into view smoothly
+          envelopeNoteEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    })();
+
+    // --------------------------------------------------------------
+    // 4. POCKET LOVE NOTES
+    // --------------------------------------------------------------
+    (function pocketNotes() {
+      const notes = [
+        "You make even the most ordinary parts of life feel like something I want to remember.",
+        "You are the best part of my every day, and I never want to take that for granted.",
+        "I love the way your mind works, even when it's overthinking. You are wonderfully made.",
+        "You don't have to be perfect to be loved. You just have to be you.",
+        "I am so proud of the person you are, and I am grateful to walk beside you.",
+        "Your smile is my favorite sight, and your happiness is my favorite goal.",
+        "I want to build a future with you that is full of small joys and deep connection.",
+        "You are my safe place, my best friend, and my greatest adventure.",
+        "I love you more than any words could ever say, but I'll keep trying anyway.",
+        "You are enough, exactly as you are, right now and always.",
+        "I choose you. Every single day, I choose you.",
+        "You are the reason my heart feels a little lighter.",
+        "I am so lucky to have you in my life. Thank you for being you.",
+        "Your feelings matter, your dreams matter, and you matter. Always.",
+        "I want to be the one who holds your hand through everything.",
+        "You are not a burden for having feelings. You are a gift.",
+        "I love the way you light up a room, even from miles away.",
+        "You are my favorite thought at the start and end of every day.",
+        "I want to make you feel as special as you truly are.",
+        "You deserve all the love and tenderness in the world, and I want to give it to you."
+      ];
+
+      const pocketNoteEl = document.getElementById('pocket-note');
+      const newPocketBtn = document.getElementById('new-pocket-note');
+
+      newPocketBtn.addEventListener('click', () => {
+        const randomIndex = Math.floor(Math.random() * notes.length);
+        pocketNoteEl.textContent = notes[randomIndex];
+        // Add a subtle animation
+        pocketNoteEl.style.opacity = '0.7';
+        pocketNoteEl.style.transform = 'translateY(4px)';
+        setTimeout(() => {
+          pocketNoteEl.style.opacity = '1';
+          pocketNoteEl.style.transform = 'translateY(0)';
+        }, 150);
+      });
+    })();
+  </script>
+</body>
+</html>
+```
